@@ -1,0 +1,746 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmAp}{Theorem A$'$}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{thmC}{Theorem C}
+\newtheorem*{thmD}{Theorem D}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\hypersetup{pdftitle={How steep can a knotted cone be?},pdfauthor={Drew Carlson}}
+\title[Knotted cones]{How steep can a knotted cone be?}
+\author{Drew Carlson}
+\date{23 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+A tapered tube, such as a shell, a horn or a soft robot arm, is thin at one end and thick at the other. We ask how fast it can
+widen and still be tied in a knot with both ends sticking out. Let the tube have width $ks$ at arc length $s$, let its radius of curvature be at least
+half its width, and let it not pass through itself. We prove that if it is tied in a knot whose second Conway coefficient is
+not zero, then $e^{\pi k/2}$ is less than the real root of $x^3=x+1$, so $k<0.17902$, however long the tube is. Here a tube is the body swept out by balls of diameter $ks$, a cone of opening angle less than $10.28^\circ$ when it is straight. For a solid cone with flat round cross-sections and rounded ends we deduce the bound $11.36^\circ$. For tubes of finite length the bounds are
+smaller, and explicit. The same argument shows that a rope of constant width, tied in such a knot with exposed ends, is
+at least $3\pi+1$ times as long as it is wide. The proof combines a theorem of Budney, Conant, Scannell and Sinha, by which
+such a knot meets some straight line in four points in the order $3,1,4,2$, with an estimate for the half-turns that these
+points force. For arcs that can be deformed to a standard trefoil or figure-eight arc with
+their ends in view we give a second, self-contained proof that the line exists, and for these arcs the bounds have been checked by the Lean proof assistant. In the other direction, a computation in exact arithmetic
+exhibits an embedded cone with $k=0.1605$, about $9.2^\circ$ in either sense, tied in a trefoil. A version of the inequalities holds for tubes of any width profile.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+How long must a rope be before it can be knotted? For a rope of constant thickness this is the ropelength problem, and there
+are good lower bounds for closed knots \cite{CKS02,Dia03,DDS06} and good numerical shapes for open ones \cite{PPS01}. We
+study the same question for a tube that widens steadily along its length. The interesting quantity is then not
+the length but the rate of widening: near the thin end there is always plenty of room, but a steep cone is as wide as its
+own past is long, and it cannot get round itself.
+
+\begin{definition}\label{def:cone}
+Let $k>0$, $0<a<b$ and $E=e^{\pi k/2}$. A \emph{cone tube} of taper $k$ is a $C^1$ curve $g:[a,b]\to\R^3$, parametrised by arc length,
+with unit tangent $T=g'$, such that for all $a\le s\le t\le b$
+\begin{align}
+\abs{T(s)-T(t)}&\le \frac{2}{ks}\,(t-s),\label{eq:curv}\\
+\abs{g(s)-g(t)}&\ge \frac{k(s+t)}{2}\qquad\text{whenever } t\ge Es.\label{eq:apart}
+\end{align}
+A pair $s\le t$ with $t\ge Es$ is called \emph{far}. The number $R=b/a$ is the \emph{end-width ratio}.
+\end{definition}
+
+The width at $s$ is $ks$. If the curve is straight, the balls of diameter $ks$ centred at $g(s)$ fill a solid cone of opening angle $2\arcsin(k/2)$, and this is what we call the angle of the tube. (If the width is instead taken to be
+the diameter of the cross-section perpendicular to the axis, the angle is $2\arctan(k/2)$. This is $10.23^\circ$ instead of $10.27^\circ$ at the upper end of our range and $9.18^\circ$ instead of $9.21^\circ$ at the lower end.)
+
+\begin{definition}\label{def:ends}
+An end $g(a)$ of an arc $g$ is \emph{exposed} if some plane meets the arc only in $g(a)$. It is \emph{visible} if it does not lie strictly
+between two other points of the arc on a straight line. The same words are used for $g(b)$.
+\end{definition}
+
+An exposed end is visible. Suppose that both ends $p,q$ of an injective arc are exposed, and let $n,n'$ be unit normals of such planes, pointing away from the arc. The rays $p+\alpha n$ and $q+\beta n'$, $\alpha,\beta\ge0$, do not meet the arc again, and they do not meet each other: $p-q=\beta n'-\alpha n$ with $\ip{n}{p-q}>0>\ip{n'}{p-q}$ would give $\alpha<\beta c$ and $\beta<\alpha c$ with $c=\ip n{n'}\le1$, which is impossible. So arc and rays form a long knot. The possible $n$ form a convex set of directions, and so do the possible $n'$, so its type does not depend on the planes. We give this type to the arc. ``Tied in a knot with both ends sticking out'' means that the
+ends are exposed and this type is not trivial. Write $c_2$ for the second coefficient of the Conway polynomial, the coefficient of $z^2$. It is $1$ for the trefoil and $-1$ for the figure-eight knot.
+In the tables of \cite{KnotInfo}, $c_2\ne0$ for $11{,}380$ of the $12{,}965$ prime knots with $3$ to $13$ crossings, among them all those with at most seven; the first with $c_2=0$ is $8_2$.
+
+\subsection{The definition and real tubes}\label{sec:real}
+\emph{Condition \eqref{eq:curv}} says exactly that the radius of curvature at $s$ is at least $\frac{ks}2$, half the width. Indeed, if $\abs{T'(w)}\le\frac2{kw}$ almost everywhere, then $\abs{T(s)-T(t)}\le\int_s^t\frac{2\,dw}{kw}=\frac2k\log\frac ts\le\frac2{ks}(t-s)$. Conversely, \eqref{eq:curv} makes $T$ Lipschitz, and $t\to s$ gives the bound for $\abs{T'}$.
+
+\emph{Condition \eqref{eq:apart}} says that the balls of diameter $ks$ and $kt$ centred at $g(s)$ and $g(t)$ do not overlap, for pairs so far apart that a tube bending as hard as it may could have turned through $\pi$ between them. For nearer pairs nothing can be asked, since in a tube that bends as hard as \eqref{eq:curv} allows the balls of all such pairs overlap. Think of the tube as the body swept out by these balls. If two far balls overlap, two parts of the body with room for a half-turn between them occupy the same place: the body passes through itself. So \eqref{eq:curv} and \eqref{eq:apart} hold for every body of this kind that is bent no more sharply than half its width and does not pass through itself, and our upper bounds apply to it. They are bounds under a weak hypothesis, since a cone tube may still have other defects.
+
+\emph{Balls and discs.} A solid cone that is bent along $g$ is usually thought of in another way: its cross-sections are flat discs of diameter $ks$ perpendicular to the curve, and it is embedded if these discs are pairwise disjoint. For a straight cone the two descriptions differ only in the meaning of $k$. For a bent one, \eqref{eq:apart} does not follow at once from the disjointness of the discs: where the tube bends as hard as it may, the ball of diameter $ks$ is not contained in the discs near it. In \S\ref{sec:discs} we show that the loss is small. If the ends are rounded off by half-balls, a tube of disjoint discs of taper $k$ is a cone tube of taper $k(1-\frac k2)$. So the bounds hold for such solid cones with this change (Theorem~A$'$). The example in the other direction, Theorem~D, is an embedded tube in both senses.
+
+A tube that is cut off flat at its mouth need not satisfy \eqref{eq:apart} at its ends, and for such tubes we claim nothing. For closed curves, Durumeric \cite{Dur09} studies tubes of varying width through weighted distance functions and generalises to them the formula that expresses thickness by curvature and self-distance; Huerter \cite{Hue09} gives a characterisation of that thickness that is suited to computation.
+
+\subsection{Results}
+
+\begin{thmA}
+Let $g$ be a cone tube of taper $k$ and end-width ratio $R$, with exposed ends, tied in a knot with $c_2\neq0$. Put $\beta=1/R$. Then
+\begin{equation}\label{eq:main}
+E^3(1+\beta)\le 1+\beta+E(1-\beta),\qquad E=e^{\pi k/2}.
+\end{equation}
+In particular $E^3<E+1$, so $E$ is less than the real root $\rho=1.32471\ldots$ of $x^3=x+1$, and
+\[
+k<\tfrac{2}{\pi}\log\rho=0.179017\ldots,
+\]
+which is an opening angle of less than $10.28^\circ$ (it is $10.2707\ldots^\circ$), for a tube of any length.
+\end{thmA}
+
+\begin{thmAp}
+Let a solid cone tube of taper $k\le\frac12$ (Definition~\ref{def:solid}: disjoint flat discs of diameter $ks$, and rounded ends) with exposed ends be tied in a knot with $c_2\ne0$. Then \eqref{eq:main} holds with $k^*=k(1-\frac k2)$ in place of $k$. In particular
+\[
+k\bigl(1-\tfrac k2\bigr)<0.179017\ldots,\qquad k<0.19878,
+\]
+which is an opening angle $2\arctan(k/2)$ of less than $11.36^\circ$.
+\end{thmAp}
+
+\begin{thmB}
+A rope of constant width $1$ (Definition~\ref{def:rope}) with exposed ends, tied in a knot with $c_2\ne0$, has length at least $3\pi+1=10.42\ldots$
+\end{thmB}
+
+This is not to be compared directly with the bound $15.66$ of Denne, Diao and Sullivan \cite{DDS06}, which is also in units of the width (they take the diameter of the tube as its thickness) but is for closed knots: an open rope need not return to its start. Nor is it the quantity $10.1$ that Piera\'nski, Przyby\l{} and Stasiak \cite{PPS01} found numerically for a tight open trefoil, which is the length minus the distance between the ends.
+
+Both rest on the existence of a line with a special property. We say that an arc $g$ \emph{has a $3142$ line} if there are parameters
+$t_1<t_2<t_3<t_4$ such that the points $g(t_3),g(t_1),g(t_4),g(t_2)$ lie on a straight line, in this order. We count such lines by their quadruples $(t_1,t_2,t_3,t_4)$. Budney, Conant,
+Scannell and Sinha proved that $c_2$ is, for arcs in general position, a signed count of such lines (see \S\ref{sec:all}). For two knots we prove what we need directly.
+
+\begin{thmC}
+Every arc that can be deformed to a standard trefoil arc or to a standard figure-eight arc through $C^1$ arcs with non-vanishing velocity that do not cross themselves and whose
+ends stay visible has a $3142$ line. Hence it satisfies the conclusions of Theorem~A if it is a cone tube, those of Theorem~A$'$ if it is a solid cone tube with $k\le\frac12$, and that of Theorem~B if it is a rope.
+\end{thmC}
+
+The precise statement is in \S\ref{sec:models}. The proof uses no knot theory; its only topological input is the Brouwer fixed-point theorem. It has been formalised in the Lean proof assistant, with the constants $0.17903$ and $0.19879$ in place of $0.179017\ldots$ and $0.19878$ (\S\ref{sec:lean}). That an arc with exposed ends tied in a trefoil or a figure-eight knot satisfies the hypothesis is Proposition~\ref{prop:class}, which is not formalised.
+
+\begin{thmD}[computer-assisted]
+There is a cone tube with $k=0.1605$ and $R\ge99.9$, that is, with opening angle $9.205\ldots^\circ$, with exposed ends, tied in a trefoil. It is also a solid cone tube in the sense of Definition~\ref{def:solid}, with opening angle $2\arctan(k/2)=9.176\ldots^\circ$.
+\end{thmD}
+
+The order $3142$ is singled out by a simple property: up to reversal it is the only order in which no two points that are consecutive along the arc are neighbours on the line. In every other order two such points can run together while the line survives, and lines can appear or disappear in this way. For the order $3142$ they cannot (Lemma~\ref{lem:boundary}), and this is why Theorem~C has an elementary proof.
+
+So the largest angle at which a cone can be tied in a trefoil with exposed ends lies between $9.20^\circ$ and $10.28^\circ$ for tubes made of balls, and between $9.17^\circ$ and $11.36^\circ$ for solid cones made of flat discs with rounded ends. We do not know whether the second interval is wider in fact, or only in our proof. Numerical searches (\S\ref{sec:example}) at end-width ratios from
+$1.2$ to $100$ stop at $92$ to $95$ per cent of our bounds (Figure~\ref{fig:ceiling}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=4.31in]{figures/ceiling.png}
+\caption{Proved bounds and knotted cones. The curve is the smaller of the bounds \eqref{eq:main} and \eqref{eq:middle}, as a function of the end-width ratio $R$; no knot with $c_2\ne0$ is possible above
+it. Dots: the largest taper at which a numerical search found a knotted cone (Table~\ref{tab:num}). Diamond: the cone of Theorem~D.}
+\label{fig:ceiling}
+\end{figure}
+
+\subsection{What rests on what}
+Table~\ref{tab:status} separates what has been checked by a proof assistant from what is proved in the usual way and what rests on the literature or on a computation.
+
+\begin{table}[ht]
+\caption{Status of the statements.}\label{tab:status}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+\toprule
+statement & basis\\
+\midrule
+inequality \eqref{eq:main} and Theorem~B for arcs with a $3142$ line & proof here; checked in Lean\\
+Theorem~\ref{thm:discs} (discs and balls), and so the step from Theorem A to A$'$ & proof here; checked in Lean\\
+Theorem~C & proof here; checked in Lean\\
+``exposed and tied in a trefoil or figure-eight'' implies the hypothesis of Theorem~C (Prop.~\ref{prop:class}) & proof here, using standard facts on knotted arcs; not in Lean\\
+inequality \eqref{eq:middle}, Theorem~\ref{thm:width} (other widths) & proof here; not in Lean\\
+Theorems A, A$'$ and B for all knots with $c_2\ne0$ & proof here from a theorem of \cite{BCSS05}; not in Lean\\
+Theorem~D & computation in exact arithmetic and Lemma~\ref{lem:disc}; not in Lean\\
+last row of Table~\ref{tab:num}, Conjecture~\ref{conj} & numerical evidence only\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What is not claimed}
+The theorems are about tubes with both ends exposed. They say nothing about a tube whose tip is tucked inside a loop, about two tubes tangled with each other, or about a
+tube that is squashed or kinked so that its width is no longer $ks$. They do not cover knots with $c_2=0$, such as $8_2$ (see Conjecture~\ref{conj}). They do not cover solid cones that are cut off flat (\S\ref{sec:real}). None of the ends of the intervals above is expected to be the true value.
+
+\subsection{Relation to earlier work}
+Lines that meet a knot in four points have been studied since Pannwitz \cite{Pan33}; see also \cite{Kup94,Den04}. Denne, Diao and Sullivan \cite{DDS06} used
+alternating quadrisecants to bound the ropelength of closed knots; seen from an inner point of such a line, parts of the knot turn through $\pi$, and we use the same mechanism. Two things
+are different here. An open arc has a first and a last point, and for the argument it matters where on the four-point line the arc is cut open; the order $3142$ is the one that works, and it is the one
+that \cite{BCSS05} provides. And in a tapered tube the price of a half-turn is a factor in arc length, not a summand. We searched the literature on ropelength, quadrisecants, open knots and tubes of varying thickness, and did not find a bound on the taper of a knotted tube, or the bound of Theorem~B for open ropes.
+
+\section{Half-turns}\label{sec:turn}
+
+In this section $g$ is a cone tube of taper $k$. For non-zero vectors write $\angle(x,y)\in[0,\pi]$ for the angle between them; it satisfies the triangle inequality.
+
+\begin{lemma}[turning of the tangent]\label{lem:turn}
+For $a\le s\le t\le b$, $\angle(T(s),T(t))\le\frac2k\log\frac ts$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:curv}, $T$ is Lipschitz, and at every $w$ it moves on the unit sphere with speed at most $2/(kw)$. Integrate.
+\end{proof}
+
+\begin{lemma}[no early return]\label{lem:return}
+Let $s<u<v$ in $[a,b]$, and suppose that $g(s)$ lies strictly between $g(u)$ and $g(v)$ on a line. Then $v\ge Es$.
+\end{lemma}
+\begin{proof}
+Suppose $v<Es$. Then $\frac2k\log\frac vs<\pi$. Let $m=\sqrt{sv}$. By Lemma~\ref{lem:turn} every $w\in[s,v]$ has
+$\angle(T(w),T(m))\le\frac1k\log\frac vs<\frac\pi2$, so $w\mapsto\ip{g(w)-g(s)}{T(m)}$ is strictly increasing on $[s,v]$. It is therefore positive at $u$ and at $v$. But $g(u)-g(s)$ and $g(v)-g(s)$ are
+negative multiples of each other, a contradiction.
+\end{proof}
+
+A cone tube is injective: if $t\ge Es$ this is \eqref{eq:apart}, and if $s<t<Es$ the function in the proof above is strictly increasing on $[s,t]$.
+
+For $e\in[a,b]$ and an interval $[u,v]\subset[a,b]$ that does not contain $e$, the \emph{sweep} of $[u,v]$ about $e$ is the length of the curve
+\[
+w\longmapsto\frac{g(w)-g(e)}{\abs{g(w)-g(e)}},\qquad u\le w\le v,
+\]
+on the unit sphere. It is defined because $g$ is injective. It is at least the angle between the directions at $u$ and at $v$, and unlike that angle it is additive: the sweeps of $[u,v]$ and $[v,w]$ add up to that of $[u,w]$.
+
+\begin{lemma}[sweep]\label{lem:sweep}
+If every point of $[u,v]$ forms a far pair with $e$, the sweep of $[u,v]$ about $e$ is at most
+\[
+\frac2k\log\frac{v+e}{u+e}.
+\]
+In particular, if the sweep is at least $\theta$, then $v+e\ge E^{\theta/\pi}(u+e)$.
+\end{lemma}
+\begin{proof}
+The direction of $g(w)-g(e)$ moves on the unit sphere with speed at most $1/\abs{g(w)-g(e)}$, which is at most $2/(k(w+e))$ by \eqref{eq:apart}. Integrate over $[u,v]$.
+\end{proof}
+
+\section{The bound for an arc with a 3142 line}\label{sec:bound}
+
+\begin{theorem}\label{thm:four}
+If a cone tube of taper $k$ and end-width ratio $R$ has a $3142$ line, then \eqref{eq:main} holds.
+\end{theorem}
+\begin{proof}
+Let $t_1<t_2<t_3<t_4$ be the parameters. Write $i$ for the point $g(t_i)$. From the order $3,1,4,2$ on the line:
+point $1$ lies between $3$ and $2$ and between $3$ and $4$, and point $4$ lies between $3$ and $2$ and between $1$ and $2$.
+
+\emph{Far pairs.} Point $1$ is between $2$ and $3$, so Lemma~\ref{lem:return} gives $t_3\ge Et_1$. Hence every $w\in[t_3,t_4]$ is far from $t_1$. Seen from $1$, the points $3$ and $4$ are in opposite directions, so the sweep of $[t_3,t_4]$ about $t_1$ is at least $\pi$, and Lemma~\ref{lem:sweep} gives
+\begin{equation}\label{eq:A}
+t_4+t_1\ge E(t_3+t_1).
+\end{equation}
+Since $E>1$ this implies $t_4\ge Et_3$, so every $w\in[t_1,t_3]$ is far from $t_4$.
+
+\emph{Two half-turns about $4$.} Seen from $4$, the points $1$ and $2$ are opposite, and so are $2$ and $3$. Lemma~\ref{lem:sweep}, applied to $[t_1,t_2]$ and to $[t_2,t_3]$, gives
+$t_2+t_4\ge E(t_1+t_4)$ and $t_3+t_4\ge E(t_2+t_4)$, hence
+\begin{equation}\label{eq:B}
+t_3+t_4\ge E^2(t_1+t_4).
+\end{equation}
+
+\emph{Conclusion.} Put $x=t_1/t_4$ and $y=t_3/t_4$. By \eqref{eq:A}, $Ey\le1+x-Ex$, and by \eqref{eq:B}, $1+y\ge E^2(1+x)$. Together,
+$E^3(1+x)\le E+Ey\le 1+x+E(1-x)$, that is,
+\[
+E^3\le1+E\,\frac{1-x}{1+x}.
+\]
+The right side decreases in $x$, and $x\ge a/b=\beta$. This is \eqref{eq:main}.
+\end{proof}
+
+\begin{proof}[Proof of the numerical statement in Theorem~A]
+Since $\beta>0$, \eqref{eq:main} gives $E^3<1+E$. The function $x^3-x-1$ is negative at $x=1$ and increasing for $x\ge1$, so $E<\rho$.
+\end{proof}
+
+For short tubes the part of the arc that runs from beyond $4$ to beyond $1$ between points $2$ and $3$ can be counted as well.
+
+\begin{proposition}\label{prop:middle}
+Under the hypotheses of Theorem~\ref{thm:four}, also
+\begin{equation}\label{eq:middle}
+E^{3/2}\Bigl[E^{3/2}(1+\beta)-1+\tfrac k2(1+\beta)+\beta\Bigr]\le1+\beta .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $P_4$ and $P_1$ be the planes through $4$ and $1$ perpendicular to the line. On the line the order is $3,1,4,2$, so the arc from $t_2$ to $t_3$ starts beyond $P_4$ and ends beyond $P_1$. Let $A$ be the first time in $[t_2,t_3]$ at which it is on $P_4$. After $A$ it still has to get beyond $P_1$, which is a different plane parallel to $P_4$; so the last time $B$ at which it is on $P_1$ satisfies $A<B$. We use the far pairs found in the proof of Theorem~\ref{thm:four}.
+
+About $t_4$, the sweep of $[t_1,t_2]$ is at least $\pi$. That of $[t_2,A]$ is at least $\frac\pi2$, since the direction from $4$ to $2$ is along the line and that from $4$ to $g(A)\ne g(t_4)$ is perpendicular to it. Sweeps add, so $A+t_4\ge E^{3/2}(t_1+t_4)$ by Lemma~\ref{lem:sweep}. Between $A$ and $B$ it joins two parallel planes at distance $\abs{g(t_1)-g(t_4)}\ge\frac k2(t_1+t_4)$, so $B-A\ge\frac k2(t_1+t_4)$. From
+$A\ge E^{3/2}t_1+(E^{3/2}-1)t_4>Et_1$ we see that $[B,t_4]$ is far from $t_1$. About $t_1$, the sweep of $[B,t_3]$ is at least $\frac\pi2$, for the same reason, and that of $[t_3,t_4]$ is at least $\pi$, so
+$t_4+t_1\ge E^{3/2}(B+t_1)$. Put $t_4=1$ and $x=t_1$. Then
+\[
+1+x\ge E^{3/2}\Bigl[E^{3/2}(1+x)-1+\tfrac k2(1+x)+x\Bigr].
+\]
+Divide by $1+x$. The bracket divided by $1+x$ is $E^{3/2}+\frac k2-\frac{1-x}{1+x}$, which increases in $x$; so the inequality persists when $x$ is replaced by $\beta\le x$.
+\end{proof}
+
+Table~\ref{tab:num} in \S\ref{sec:example} lists the resulting bounds. Inequality \eqref{eq:middle} is the stronger of the two for $R=5$ and below in the table, and \eqref{eq:main} for $R=9$ and above.
+
+\subsection*{Ropes}
+
+\begin{definition}\label{def:rope}
+A \emph{rope of width $1$} is an injective $C^1$ curve $g:[a,b]\to\R^3$ parametrised by arc length, with unit tangent $T$, such that $\abs{T(s)-T(t)}\le2\abs{s-t}$ for all $s,t$, and $\abs{g(s)-g(t)}\ge1$ whenever $\abs{s-t}\ge\frac\pi2$.
+\end{definition}
+
+This is Definition~\ref{def:cone} with the width $1$ in place of $ks$: a tube of this width needs length $\frac\pi2$ to turn through $\pi$, and the comments in \S\ref{sec:real} apply. (Injectivity follows from the other conditions, as after Lemma~\ref{lem:return}.)
+
+\begin{theorem}\label{thm:rope}
+A rope of width $1$ with a $3142$ line has length at least $3\pi+1$.
+\end{theorem}
+\begin{proof}
+The tangent turns by at most $2\abs{s-t}$ between $s$ and $t$. If $g(s)$ is strictly between two later points $g(u),g(v)$, $u<v$, then $v-s\ge\frac\pi2$: otherwise the tangent makes an angle of less than $\frac\pi2$ with its direction at the midpoint of $[s,v]$ throughout this interval, and the proof of Lemma~\ref{lem:return} applies word for word. And an interval all of whose points are at parameter distance at least $\frac\pi2$ from $e$ has length at least its sweep about $e$, since the direction moves with speed at most $1$.
+
+Take the four points. Point $1$ is between $2$ and $3$, so $t_3-t_1\ge\frac\pi2$; the sweep of $[t_3,t_4]$ about $t_1$ is at least $\pi$, so $t_4-t_3\ge\pi$. Now all of $[t_1,t_3]$ is at distance at least $\pi$ from $t_4$, and the sweep of $[t_1,t_2]$ about $t_4$ gives $t_2-t_1\ge\pi$. With $A<B$ as in Proposition~\ref{prop:middle}, $[t_2,A]$ has sweep at least $\frac\pi2$ about $t_4$, $[A,B]$ joins two parallel planes at distance $\abs{g(t_1)-g(t_4)}\ge1$, and $[B,t_3]$ has sweep at least $\frac\pi2$ about $t_1$, from which it is at parameter distance at least $t_2-t_1\ge\pi$. So $t_3-t_2\ge\pi+1$. Add up.
+\end{proof}
+
+\subsection*{Other width profiles}
+The argument does not depend on the width being linear. Let $D:[a,b]\to(0,\infty)$ be continuous. A \emph{tube of width $D$} is an injective $C^1$ curve $g$ parametrised by arc length whose tangent $T$ is Lipschitz with $\abs{T'}\le2/D$ almost everywhere, such that
+\[
+\abs{g(s)-g(t)}\ge\frac{D(s)+D(t)}2\qquad\text{whenever}\quad \int_s^t\frac{2\,dw}{D(w)}\ge\pi .
+\]
+For $D(s)=ks$ and for $D=1$ this is Definition~\ref{def:cone} and Definition~\ref{def:rope}.
+
+\begin{theorem}\label{thm:width}
+If a tube of width $D$ has a $3142$ line with parameters $t_1<t_2<t_3<t_4$, then
+\[
+\int_{t_1}^{t_2}\!\frac{dw}{D(w)+D(t_4)}\ge\frac\pi2,\ \ \int_{t_2}^{t_3}\!\frac{dw}{D(w)+D(t_4)}\ge\frac\pi2,\ \ \int_{t_3}^{t_4}\!\frac{dw}{D(w)+D(t_1)}\ge\frac\pi2 .
+\]
+\end{theorem}
+\begin{proof}
+Call $s<t$ far if $\int_s^t2/D\ge\pi$. The tangent turns by at most $\int_s^t2/D$ between $s$ and $t$. So, as in Lemma~\ref{lem:return} with $m$ chosen to halve this integral, if $g(s)$ lies strictly between two later points then $s$ and the later of them are far. If $[u,v]$ is far from $e$, its sweep about $e$ is at most $\int_u^v2\,dw/(D(w)+D(e))$. Point $1$ lies between $2$ and $3$, so $[t_3,t_4]$ is far from $t_1$, and its half-turn about $1$ gives the third inequality. Hence $\int_{t_3}^{t_4}2/D\ge\pi$ as well, so $[t_1,t_3]$ is far from $t_4$, and the two half-turns about $4$ give the first two.
+\end{proof}
+
+So a tube of width $D$ with exposed ends can be tied in a knot with $c_2\ne0$ only if there are four such parameters, whatever the shape of $D$. This is a necessary condition on the function $D$ alone; we do not claim that it is sufficient. For $D(s)=ks$ the three inequalities are those from which \eqref{eq:main} was derived.
+
+\subsection*{Tubes made of flat discs}\phantomsection\label{sec:discs}
+For a curve $g$ let $\Delta_s$ be the closed disc of diameter $ks$ with centre $g(s)$ perpendicular to $T(s)$.
+
+\begin{definition}\label{def:solid}
+A \emph{solid cone tube} of taper $k$ is a $C^1$ curve $g:[a,b]\to\R^3$, $0<a<b$, parametrised by arc length, that satisfies \eqref{eq:curv} and for which the discs $\Delta_s$, $a\le s\le b$, and the two half-balls
+\begin{align*}
+C_a&=\bigl\{x:\ \abs{x-g(a)}\le\tfrac{ka}2,\ \ip{x-g(a)}{T(a)}<0\bigr\},\\
+C_b&=\bigl\{x:\ \abs{x-g(b)}\le\tfrac{kb}2,\ \ip{x-g(b)}{T(b)}>0\bigr\}
+\end{align*}
+are pairwise disjoint.
+\end{definition}
+
+For a straight curve the union of these sets is a cone of opening angle $2\arctan(k/2)$, cut off at both ends and rounded there.
+
+\begin{theorem}\label{thm:discs}
+A solid cone tube of taper $k\le\frac12$ is a cone tube of taper $k^*=k(1-\frac k2)$.
+\end{theorem}
+
+The proof rests on a lemma about the distance from a fixed point. Write $K=\frac k2$, so that $k^*=2K(1-K)$ and $E=e^{\pi K}$.
+
+\begin{lemma}\label{lem:trap}
+Let $g$ satisfy \eqref{eq:curv}, let $x\in\R^3$, and put $\rho(w)=\abs{g(w)-x}$ and $q(w)=\ip{g(w)-x}{T(w)}$, so that $(\rho^2)'=2q$.
+
+\textup{(i)} If $q\ge0$ on $[u,t]$, and $\rho(u)\ge Ku$ or $t\ge E^{1/2}u$, then $\rho(t)\ge K(1-K)\,t$.
+
+\textup{(ii)} If $q\le0$ on $[s,u]$, $u\ge E^{1/2}s$ and $K\le1$, then $\rho(s)\ge Ks$.
+\end{lemma}
+\begin{proof}
+(i) We may assume $\rho(t)<Kt$. Let $y(w)=\frac1K\log\frac tw$; by Lemma~\ref{lem:turn} this bounds the angle through which $g$ still turns between $w$ and $t$. Put $v=E^{-1/2}t$, so that $y(v)=\frac\pi2$. If $\rho(w)=Kw$ for some $w$ in $[\max(u,v),t]$, let $c$ be the last such $w$. If not, then $\rho(w)<Kw$ on this interval; so $u\le v$, since $u>v$ would contradict both alternatives of the hypothesis, and we put $c=v$. In both cases $0\le y\le\frac\pi2$, $q\ge0$ and $\rho\le Kw$ on $[c,t]$. We claim that
+\begin{equation}\label{eq:trap}
+F=\rho\cos y+q\sin y\quad\text{satisfies}\quad F'\ge\sin y
+\end{equation}
+almost everywhere on $[c,t]$; note that $F$ is Lipschitz. By \eqref{eq:curv}, $\abs{T'}\le\frac1{Kw}$, so $q'=1+\ip{g-x}{T'}\ge1-\frac\rho{Kw}$. Moreover $y'=-\frac1{Kw}$. As $\rho$ does not decrease and $g$ is not constant on any interval, $\rho>0$ on $(c,t]$, and there $\rho'=\frac q\rho\ge\frac q{Kw}$. Hence
+\[
+F'=\rho'\cos y+\frac{\rho\sin y}{Kw}+q'\sin y-\frac{q\cos y}{Kw}\ge\sin y .
+\]
+Now integrate \eqref{eq:trap}. An antiderivative of $\sin y(w)$ is $\frac{Kw}{1+K^2}(K\sin y+\cos y)$. We have $F(t)=\rho(t)$, and $F(c)\ge Kc\cos\eta$ with $\eta=y(c)$, because $\rho(c)=Kc$ or $\cos\eta=0$. Since $c=te^{-K\eta}$,
+\begin{align*}
+\rho(t)&\ge Kc\cos\eta+\frac{Kt-Kc\,(K\sin\eta+\cos\eta)}{1+K^2}\\
+&=\frac{Kt}{1+K^2}\Bigl[1-Ke^{-K\eta}(\sin\eta-K\cos\eta)\Bigr].
+\end{align*}
+The derivative of $e^{-K\eta}(\sin\eta-K\cos\eta)$ is $(1+K^2)e^{-K\eta}\cos\eta\ge0$, so its largest value on $[0,\frac\pi2]$ is $e^{-\pi K/2}$. This is at most $1-K+K^2$, because $e^{\pi K/2}\ge1+\frac{3K}2+\frac{9K^2}8$. So the bracket is at least $1-K+K^2-K^3=(1-K)(1+K^2)$, which is the claim.
+
+(ii) Let $s_1=E^{-1/2}u\ge s$. By Lemma~\ref{lem:turn}, $\angle(T(w),T(u))\le\frac1K\log\frac uw\le\frac\pi2$ for $w\in[s_1,u]$. As $\ip{x-g(u)}{T(u)}=-q(u)\ge0$,
+\[
+\rho(s_1)\ge\ip{x-g(s_1)}{T(u)}\ge\int_{s_1}^u\cos\Bigl(\frac1K\log\frac uw\Bigr)dw=\frac{K(Ku+s_1)}{1+K^2}\ge Ks_1,
+\]
+since $Ku\ge K^2s_1$. And $\rho$ does not increase on $[s,s_1]$, so $\rho(s)\ge\rho(s_1)\ge Ks_1\ge Ks$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:discs}]
+Condition \eqref{eq:curv} for $k$ implies the same condition for $k^*<k$. For \eqref{eq:apart} let first $t\ge Es$, and suppose that $\abs{g(s)-g(t)}<K(1-K)(s+t)$. Then there is a point $x$ on the segment between them with $\rho(s)<K(1-K)s$ and $\rho(t)<K(1-K)t$, in the notation of Lemma~\ref{lem:trap}.
+
+For $r\in\{s,t\}$ we find a set of Definition~\ref{def:solid} that contains $x$. If $q(r)=0$, it is $\Delta_r$. If $q(r)>0$, let $w$ be the last parameter before $r$ with $q(w)=0$. Then $\rho(w)\le Kw$, for otherwise Lemma~\ref{lem:trap}(i) with $u=w$ would give $\rho(r)\ge K(1-K)r$. So $x\in\Delta_w$. If there is no such $w$, then $q>0$ on $[a,r]$, in the same way $\rho(a)\le Ka$, and $x\in C_a$. If $q(r)<0$, let $w$ be the first parameter after $r$ with $q(w)=0$; as $\rho$ decreases from $r$ to $w$, $\rho(w)\le\rho(r)<Kr\le Kw$ and $x\in\Delta_w$. If there is none, $x\in C_b$.
+
+As the sets are disjoint, we have found the same set for $s$ and for $t$. If it is $C_a$, or $\Delta_w$ with $w\le s$, then $q\ge0$ on $[s,t]$ and Lemma~\ref{lem:trap}(i) with $u=s$ gives $\rho(t)\ge K(1-K)t$. If it is $C_b$, or $\Delta_w$ with $w\ge t$, then $q\le0$ on $[s,t]$ and Lemma~\ref{lem:trap}(ii) with $u=t$ gives $\rho(s)\ge Ks$. If it is $\Delta_w$ with $s<w<t$, then $q\le0$ on $[s,w]$ and $q\ge0$ on $[w,t]$; one of $w/s$ and $t/w$ is at least $E^{1/2}$, and Lemma~\ref{lem:trap} applies to that interval. Each case contradicts the choice of $x$.
+
+It remains to consider pairs with $e^{\pi K(1-K)}s\le t<Es$. Put $\theta=\frac1K\log\frac ts\in[\pi(1-K),\pi)$ and $m=\sqrt{st}$. By Lemma~\ref{lem:turn} $T(w)$ makes an angle of at most $\frac1K\abs{\log\frac wm}<\frac\pi2$ with $T(m)$, so
+\begin{align*}
+\abs{g(t)-g(s)}&\ge\int_s^t\cos\Bigl(\frac1K\log\frac wm\Bigr)dw\\
+&=\frac K{1+K^2}\Bigl[(s+t)\sin\frac\theta2+K(t-s)\cos\frac\theta2\Bigr]\ge\frac{K(s+t)}{1+K^2}\sin\frac\theta2 .
+\end{align*}
+Here $\sin\frac\theta2\ge\cos\frac{\pi K}2\ge1-\frac{\pi^2K^2}8\ge(1-K)(1+K^2)$ for $K\le\frac14$. So the distance is at least $K(1-K)(s+t)$.
+\end{proof}
+
+The constant cannot be improved much by this method: for the logarithmic spiral, which bends as hard as \eqref{eq:curv} allows, the ball about $g(s)$ that is covered by the nearby discs has radius $K(1-K+O(K^2))s$.
+
+\section{A 3142 line cannot be removed}\label{sec:persist}
+
+We now show that $3142$ lines survive deformation. Let $g:[a,b]\to\R^3$ be an arc and $0<\delta\le b-a$. Consider the compact convex set
+\[
+K_\delta=\left\{(t_1,t_2,t_3,t_4,\lambda,\mu)\in\R^6:\ 
+\begin{gathered}a\le t_1\le t_2\le t_3\le t_4\le b,\\ t_4-t_1\ge\delta,\quad 0\le\lambda,\mu\le1\end{gathered}\right\}
+\]
+and the map $F_g:K_\delta\to\R^3\times\R^3=\R^6$,
+\[
+F_g=\Bigl(g(t_1)-(1-\lambda)g(t_3)-\lambda g(t_4),\ \ g(t_4)-(1-\mu)g(t_1)-\mu g(t_2)\Bigr).
+\]
+A zero of $F_g$ with $t_1<t_2<t_3<t_4$ and $0<\lambda,\mu<1$ is a $3142$ line: the first component puts $1$ between $3$ and $4$, the second puts $4$ between $1$ and $2$.
+
+\begin{definition}\label{def:deform}
+An \emph{admissible deformation} is a family of arcs $f_s:[a,b]\to\R^3$, $0\le s\le1$, such that $f_s(t)$ and $\partial_tf_s(t)$ are continuous in $(s,t)$, $\partial_tf_s(t)\neq0$, every $f_s$ is injective, and both ends of every $f_s$ are visible.
+\end{definition}
+
+\begin{lemma}\label{lem:mono}
+For an admissible deformation there is $\delta>0$ such that for all $s$ and $t$ the function $u\mapsto\ip{f_s(u)}{\partial_tf_s(t)}$ is strictly increasing on $[t,t+\delta]\cap[a,b]$.
+\end{lemma}
+\begin{proof}
+Let $m>0$ be the minimum of $\abs{\partial_tf_s(t)}$. By uniform continuity there is $\delta$ such that $\abs{\partial_tf_s(u)-\partial_tf_s(t)}<m$ if $\abs{u-t}\le\delta$, and then $\ip{\partial_tf_s(u)}{\partial_tf_s(t)}>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:boundary}
+Let $g=f_s$ be an arc of an admissible deformation and $\delta$ as in Lemma~\ref{lem:mono}. Every zero of $F_g$ in $K_\delta$ satisfies all the inequalities that define $K_\delta$ strictly.
+\end{lemma}
+\begin{proof}
+Let $p_i=g(t_i)$, so that $p_1=(1-\lambda)p_3+\lambda p_4$ and $p_4=(1-\mu)p_1+\mu p_2$. As $t_4-t_1\ge\delta>0$ and $g$ is injective, $p_1\neq p_4$. We exclude equality in each condition.
+
+If $\lambda=1$ or $t_3=t_4$, then $p_1=p_4$. If $\mu=0$ or $t_1=t_2$, then $p_4=p_1$. If $\lambda=0$, then $p_1=p_3$, so $t_1=t_3$, so $t_1=t_2$, excluded. If $\mu=1$, then $p_4=p_2$, so $t_2=t_4$, so $t_3=t_4$, excluded. If $t_2=t_3$, then $p_2=p_3$ and the two equations give $p_4-p_2=(1-\mu)(p_1-p_2)$ and $p_1-p_2=\lambda(p_4-p_2)$, so $(1-(1-\mu)\lambda)(p_4-p_2)=0$; as $\lambda<1$ this gives $p_4=p_2$, so $t_2=t_4$, excluded.
+
+So $t_1<t_2<t_3<t_4$ and $0<\lambda,\mu<1$. If $t_1=a$, the end $g(a)$ lies strictly between $p_3$ and $p_4$, and if $t_4=b$, the end $g(b)$ lies strictly between $p_1$ and $p_2$; both contradict visibility. Finally, if $t_4-t_1=\delta$, take the inner product with $\partial_tf_s(t_1)$: by Lemma~\ref{lem:mono} its value at $p_4$ is larger than at $p_1$ and at $p_2$, but $p_4$ is a convex combination of $p_1$ and $p_2$.
+\end{proof}
+
+The condition on the ends and the order $3142$ are exactly what makes this lemma work. In any other order, up to reversal, two points consecutive along the arc are neighbours on the line, and they can run together while the line survives.
+
+\begin{definition}
+Let $K\subset\R^n$ be compact. A continuous map $F:K\to\R^n$ is \emph{essential} if every continuous map $K\to\R^n$ that agrees with $F$ on the boundary $\partial K$ has a zero.
+\end{definition}
+
+\begin{lemma}\label{lem:ess}
+\textup{(i)} If $L:\R^n\to\R^n$ is linear and invertible and $x_0\in K$, the map $x\mapsto L(x-x_0)$ is essential on $K$.
+
+\textup{(ii)} If $H:[0,1]\times K\to\R^n$ is continuous, $H(s,x)\ne0$ for all $s$ and all $x\in\partial K$, and $H(0,\cdot)$ is essential, then $H(1,\cdot)$ is essential.
+
+\textup{(iii)} Let $K$ be star-shaped about an interior point $x_0$. If $F:K\to\R^n$ is continuous, has $x_0$ as its only zero, and is differentiable at $x_0$ with invertible derivative, then $F$ is essential.
+\end{lemma}
+\begin{proof}
+(i) Suppose $\Phi$ agrees with $L(x-x_0)$ on $\partial K$ and has no zero. Extend $\Phi$ by $L(x-x_0)$ outside $K$; the result is continuous and, as $x_0\in K$, has no zero. So $\Theta(y)=L^{-1}\Phi(x_0+y)$ is a continuous map without zeros that is the identity outside a large ball. If $r$ is larger than the radius of that ball, $y\mapsto-r\,\Theta(y)/\abs{\Theta(y)}$ maps the ball of radius $r$ to itself without a fixed point: a fixed point would have $\abs y=r$, so $\Theta(y)=y$ and $y=-y$. This contradicts Brouwer's theorem.
+
+(ii) Let $\Phi$ agree with $H(1,\cdot)$ on $\partial K$ and put $G(s,x)=H(s,x)+s(\Phi(x)-H(1,x))$. Then $G=H$ for $x\in\partial K$, $G(0,\cdot)=H(0,\cdot)$ and $G(1,\cdot)=\Phi$. The set $Z$ of $x$ with $G(s,x)=0$ for some $s$ is compact and disjoint from $\partial K$, so there is a continuous $\sigma:K\to[0,1]$ that is $0$ on $\partial K$ and $1$ on $Z$. The map $x\mapsto G(\sigma(x),x)$ agrees with $H(0,\cdot)$ on $\partial K$, so it has a zero $x$. Then $x\in Z$, so $\sigma(x)=1$ and $\Phi(x)=0$.
+
+(iii) Put $H(s,x)=F(x_0+s(x-x_0))/s$ for $s>0$ and $H(0,x)=F'(x_0)(x-x_0)$. Differentiability at $x_0$ makes $H$ continuous on $[0,1]\times K$, and $H(s,x)=0$ only for $x=x_0$, which is not on $\partial K$. Apply (i) and (ii).
+\end{proof}
+
+\begin{theorem}[persistence]\label{thm:persist}
+Let $f_s$ be an admissible deformation. Suppose that $f_0$ has exactly one $3142$ line, and that at the corresponding zero of $F_{f_0}$ the derivative of $F_{f_0}$ is invertible. Then $f_1$ has a $3142$ line.
+\end{theorem}
+\begin{proof}
+Choose $\delta$ as in Lemma~\ref{lem:mono} and smaller than $t_4-t_1$ for the line of $f_0$. By Lemma~\ref{lem:boundary} the only zero of $F_{f_0}$ in $K_\delta$ is interior and corresponds to that line, so $F_{f_0}$ is essential by Lemma~\ref{lem:ess}(iii). The map $H(s,x)=F_{f_s}(x)$ has no zeros on $[0,1]\times\partial K_\delta$, again by Lemma~\ref{lem:boundary}, so $F_{f_1}$ is essential and has a zero. By Lemma~\ref{lem:boundary} it is a $3142$ line.
+\end{proof}
+
+\section{The trefoil and the figure-eight knot}\label{sec:models}
+
+Shastri \cite{Sha92} gave polynomial parametrisations of the two simplest knots,
+\begin{align*}
+\tau(t)&=(t^3-3t,\ t^4-4t^2,\ t^5-10t)&&\text{(trefoil)},\\
+\varphi(t)&=(t^3-3t,\ t^5-5t^3+4t,\ t^7-42t)&&\text{(figure-eight)}.
+\end{align*}
+We restrict both to $-3\le t\le3$.
+
+\begin{lemma}\label{lem:models}
+Both arcs are injective, with nowhere vanishing velocity and exposed ends.
+\end{lemma}
+\begin{proof}
+Suppose that two parameters $t\ne u$ give the same point, and divide the differences of the coordinates by $t-u$. Put $m=tu$. The first coordinate gives $t^2+u^2=3-m$ in both cases. For $\tau$ the second gives $(t+u)(t^2+u^2-4)=0$, so either $u=-t$ and $t^2=3$, or $m=-1$ and $t^2+u^2=4$. Then $t^4+t^3u+t^2u^2+tu^3+u^4$ is $9$ or $11$, but the third coordinate requires $10$. For $\varphi$ the second gives $(m+1)(m+2)=0$, and then the quotient $(t^7-u^7)/(t-u)$ is $41$ or $43$, but the third coordinate requires $42$. The first component of the velocity vanishes only for $t=\pm1$, where the second is $\mp4$ for $\tau$ and $-6$ for $\varphi$.
+
+For $\varphi$, $\abs{t^7-42t}<2061$ for $\abs t<3$, with the values $\pm2061$ at $\pm3$, so the third coordinate exposes both ends. For $\tau$ take $h=Y-\frac1{10}X$ with $X=t^3-3t$, $Y=t^4-4t^2$; it exposes the end $t=-3$, where $h=46.8$. For $\abs t\le2.9$, $h\le Y+1.8<39$; on $[-3,-2.9]$ $h$ is strictly decreasing; and on $[2.9,3]$ $h<Y\le45$. By symmetry $Y+\frac1{10}X$ exposes the other end.
+\end{proof}
+
+\begin{proposition}\label{prop:unique}
+Each of $\tau$ and $\varphi$ has exactly one $3142$ line, and it is nondegenerate in the sense of Theorem~\ref{thm:persist}. The parameters are
+\begin{align*}
+\tau:&\quad -\sqrt{2+\sqrt2},\ -\sqrt{2-\sqrt2},\ \sqrt{2-\sqrt2},\ \sqrt{2+\sqrt2};\\
+\varphi:&\quad -q,\,-p,\,p,\,q,\qquad p^2,q^2=\tfrac{9\mp\sqrt{41}}4 .
+\end{align*}
+\end{proposition}
+
+\begin{figure}[t]
+\centering\includegraphics[width=4.66in]{figures/model_lines.png}
+\caption{The two model arcs near their crossings, seen along the third axis, with their only $3142$ line. The points are numbered along the arc. The line of the figure-eight passes through a fifth point of the arc, at $t=0$, in the middle.}
+\label{fig:models}
+\end{figure}
+
+\begin{proof}
+\emph{The points of a line.} Let four distinct parameters $t_i$ have collinear points. The first coordinate $X=t^3-3t$ is not constant on the four points, since a cubic takes a value at most three times. So along the line the other coordinates are affine functions of $X$: there are constants with $Y+\alpha X+\gamma=0$ and $Z+\alpha'X+\gamma'=0$ at all four $t_i$.
+
+For $\tau$ let $Q(t)=t^4+\alpha t^3-4t^2-3\alpha t+\gamma$ and $S(t)=t^5+\alpha't^3-(10+3\alpha')t+\gamma'$. The polynomial $S-(t-\alpha)Q$ has degree at most three and vanishes at the four $t_i$, so it is zero. Its coefficients of $t^3$, $t^2$ and $t$ are
+\[
+\alpha'+4+\alpha^2,\qquad -\alpha,\qquad -10-3\alpha'-\gamma-3\alpha^2 ,
+\]
+whence $\alpha=0$, $\alpha'=-4$, $\gamma=2$. So all $t_i$ are roots of $t^4-4t^2+2$, which has the four roots stated.
+
+For $\varphi$ let $Q(t)=t^5+(\alpha-5)t^3+(4-3\alpha)t+\gamma$ and $S(t)=t^7+\alpha't^3-(42+3\alpha')t+\gamma'$. Now $S-(t^2+5-\alpha)Q$ has degree at most three and vanishes at the four $t_i$. Its coefficients of $t^3,t^2,t$ are
+\[
+\alpha'-4+3\alpha+(5-\alpha)^2,\quad-\gamma,\quad-42-3\alpha'-(5-\alpha)(4-3\alpha) .
+\]
+Three times the first plus the third is $1-2\alpha$. So $\alpha=\frac12$, $\gamma=0$, and all $t_i$ are roots of $2Q=t\,(2t^4-9t^2+5)$, that is, among $0,\pm p,\pm q$.
+
+\emph{The order.} For $\tau$ the values of $X$ at the four roots in increasing order are $-r_2,\,r_1,\,-r_1,\,r_2$ with $r_1=\sqrt{2+\sqrt2}>r_2=\sqrt{2-\sqrt2}$, so the order along the line is $3,1,4,2$. For $\varphi$, $X$ is odd with $X(q)=1.66\ldots$ and $X(p)=-1.89\ldots$. If $0$ is left out, the values in increasing order of $t$ are $-X(q),-X(p),X(p),X(q)$, and the order is again $3,1,4,2$. If $q$, $p$, $-p$ or $-q$ is left out, the order in the direction of increasing $X$ is $4132$, $1342$, $3124$ or $3241$, respectively; none of these is $3142$ or its reversal $2413$.
+
+\emph{Nondegeneracy.} Let $(h_1,\dots,h_4,h_\lambda,h_\mu)$ be in the kernel of the derivative of $F$ at the zero. On the line $X$ determines $Y$ and $Z$, so the two linear forms $\ell=Y+\alpha X$ and $\ell'=Z+\alpha'X$ are constant along it, and they remove the terms in $h_\lambda$ and $h_\mu$. With $v_i=\ell(g'(t_i))$ and $v_i'=\ell'(g'(t_i))$ what remains is
+\begin{equation}\label{eq:ker}
+h_1v_1=(1-\lambda)h_3v_3+\lambda h_4v_4,\qquad h_4v_4=(1-\mu)h_1v_1+\mu h_2v_2,
+\end{equation}
+and the same with $v'$. For $\varphi$ both $v$ and $v'$ are even in $t$, so $v_1=v_4$, $v_2=v_3$; explicitly $v=9t^2-10$ and $v'=71t^2-\frac{135}2$ at $t=\pm p,\pm q$, and $v_1v_2'-v_2v_1'=\frac{205}2(q^2-p^2)\neq0$. So \eqref{eq:ker} gives $h_1=\lambda h_4$, $h_3=0$, $h_4=(1-\mu)h_1$, $h_2=0$, and $h_1=\lambda(1-\mu)h_1$ forces $h_1=h_4=0$. For $\tau$, $v$ is odd and $v'$ is even: $v=4t(t^2-2)$ and $v'=8(t^2-1)$ at the four roots, and $\lambda=1-\mu=\sqrt2-1$. Eliminating $h_3$ and $h_2$ from \eqref{eq:ker} gives
+\[
+(2-\sqrt2)h_4=(2+\sqrt2)h_1,\qquad(2-\sqrt2)h_1=(2+\sqrt2)h_4,
+\]
+so $h_1=h_4=0$, and then $h_2=h_3=0$. In both cases the $X$-coordinate then gives $h_\lambda=h_\mu=0$.
+\end{proof}
+
+For an arc $m$ on $[-3,3]$ and an interval $[a,b]$ let $m_{[a,b]}(t)=m\bigl(-3+6\frac{t-a}{b-a}\bigr)$.
+
+\begin{theorem}\label{thm:models}
+Let $g:[a,b]\to\R^3$ be an arc, and suppose that for some isometry $\sigma$ of $\R^3$, possibly orientation-reversing, there is an admissible deformation from $\tau_{[a,b]}$ or from $\varphi_{[a,b]}$ to $\sigma\circ g$. Then $g$ has a $3142$ line.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:persist} and Proposition~\ref{prop:unique}; isometries preserve $3142$ lines.
+\end{proof}
+
+Theorem~C follows from Theorems~\ref{thm:four}, \ref{thm:rope} and~\ref{thm:models}. A straight segment has no $3142$ line, so as a by-product neither $\tau$ nor $\varphi$ can be straightened by an admissible deformation: in this sense both are knotted.
+
+The next statement says that the hypothesis of Theorem~\ref{thm:models} is what one expects it to be.
+
+\begin{proposition}\label{prop:class}
+Let $g$ be a $C^1$ arc with non-vanishing velocity, injective, with exposed ends. If $g$ is tied in a trefoil or in a figure-eight knot, it satisfies the hypothesis of Theorem~\ref{thm:models}.
+\end{proposition}
+\begin{proof}
+We construct admissible deformations; they may be reversed and joined, since Definition~\ref{def:deform} asks only for continuity in $s$. All arcs are parametrised on $[a,b]$; in particular the models are $\tau_{[a,b]}$ and $\varphi_{[a,b]}$, for which we write $\tau$ and $\varphi$ in this proof when the parameter does not matter. Along each of them the ends stay exposed, with planes that vary continuously, so the knot type does not change.
+
+\emph{Step 1: transverse ends.} Let $n$ be a unit vector such that $\ip ng$ has its strict maximum at $t=a$. Add $\varepsilon\phi(t)n$ to $g$, where $\phi$ is smooth, $\phi(a)=1$, $\phi'(a)<0$, $\phi$ is non-increasing and vanishes away from $a$. For small $\varepsilon\geq0$ the arc stays injective with non-vanishing velocity, its end at $a$ stays exposed with the same $n$, the other end stays exposed because $\phi$ vanishes near it, and for $\varepsilon>0$ the arc leaves the plane of support transversally. Treat the other end, with its vector $n'$, in the same way. As the maxima of $\ip ng$ and $\ip{n'}g$ are at different points, $n\ne n'$.
+
+\emph{Step 2: parallel planes.} Let $c,c'$ be the two maxima, and put $u=c-\ip nx$, $u'=c'-\ip{n'}x$ and $\ell=\frac12(u+u')$. On the arc $u\ge0$ with equality only at the first end, and $u'\ge0$ with equality only at the last. So $\ell>0$ on the arc, and, being affine, on its convex hull. Take the origin in the hull, and for $0\le s\le1$ let
+\[
+\ell_s=(1-s)+s\ell,\qquad \psi_s(x)=\frac x{\ell_s(x)} .
+\]
+Write $\ell_s=\ell_s(0)+\lambda_s$ with $\lambda_s$ linear; here $\ell_s(0)>0$. If $y=\psi_s(x)$, then $\lambda_s(y)=1-\ell_s(0)/\ell_s(x)$, so
+\begin{equation}\label{eq:proj}
+\frac1{\ell_s(x)}=\frac{1-\lambda_s(y)}{\ell_s(0)} .
+\end{equation}
+Hence $x=y\,\ell_s(0)/(1-\lambda_s(y))$, and $\psi_s$ is a diffeomorphism from $\{\ell_s>0\}$ onto $\{\lambda_s<1\}$. Moreover, for every affine function $f=f_0+\phi$, with $\phi$ linear, \eqref{eq:proj} gives
+\[
+\frac{f(x)}{\ell_s(x)}=\frac{f_0}{\ell_s(0)}\bigl(1-\lambda_s(y)\bigr)+\phi(y),
+\]
+which is affine in $y$. So $\psi_s$ takes the part of a plane, and hence of a line, in $\{\ell_s>0\}$ into a plane or line. It preserves betweenness, because it maps segments homeomorphically to segments. In particular $u/\ell_s$ is an affine function of $y$ that is non-negative on the arc $\psi_s\circ g$ and vanishes only at its first end; so this end is exposed for every $s$. The same holds for $u'/\ell_s$ and the last end. So $\psi_s\circ g$, $0\le s\le1$, is an admissible deformation. For $s=1$ we have $u/\ell+u'/\ell=2$. So $u/\ell$ is an affine function that takes values in $[0,2]$ on the arc, the value $0$ only at the first end and the value $2$ only at the last.
+
+We may therefore assume that $g$ is a \emph{slab arc}: it lies in $\{0\le u\le1\}$ for a linear coordinate $u$, begins on $u=0$, ends on $u=1$, and meets these planes nowhere else and transversally. A deformation through slab arcs is admissible, because the two planes expose the ends.
+
+\emph{Step 3: slab arcs of the same type.} We show that two slab arcs of the same oriented long knot type are joined by a deformation through slab arcs. By a small $C^1$ change we may take them smooth, and straight near their ends. A map $(x,u)\mapsto(x+\xi(u),u)$, with $\xi$ smooth, moves each end to a prescribed place in its plane and makes the end tangents vertical; it is isotopic to the identity through maps of the same form. So we may assume that both arcs run along the $u$-axis near the two planes. Let $C=\{\abs x\le\rho,\ 0\le u\le1\}$ contain both. Extend the arcs by the rest of the $u$-axis to knots $k_0,k_1$ in $S^3=\R^3\cup\{\infty\}$, which coincide outside $C$. As they have the same type, there is an orientation-preserving diffeomorphism $f$ of $S^3$ with $f(k_0)=k_1$, preserving the orientations of the knots. The complement of $C$ is, after its edges are rounded, a ball that meets each knot in an unknotted arc, that is, a tubular neighbourhood of the point $\infty$ of the pair. By the uniqueness of such neighbourhoods we can choose $f$ to be the identity there; a rotation about the axis that may be left over is undone by rotating a collar of $\partial C$. Then $f$ restricts to a diffeomorphism of the ball $C$ that is the identity near the boundary. By Cerf's theorem that $\Gamma_4=0$ \cite{Cer68}, every diffeomorphism of the $3$-ball that is the identity near the boundary is isotopic to the identity through such diffeomorphisms (by \cite{Hat83} the space of all of them is even contractible). The isotopy carries one arc to the other through slab arcs in $C$. Finally, let $h$ be an arc on $[a,b]$ and let $h\circ\alpha$ be another parametrisation of it, with $\alpha:[a,b]\to[a,b]$ an increasing $C^1$ bijection and $\alpha'>0$. The two are joined by $h\circ((1-s)\,\mathrm{id}+s\alpha)$, $0\le s\le1$, which has non-vanishing velocity.
+
+\emph{Step 4: the models.} The restrictions of $\tau$ and $\varphi$ to $[-3,3]$ have the types of the whole polynomial knots, which are a trefoil and a figure-eight \cite{Sha92}. For $\abs t\ge3$ the two tails of $\varphi$ are monotone in the third coordinate and lie above and below the arc; those of $\tau$ lie beyond the arc in the second coordinate, are monotone in it, and are separated by the sign of the first. Steps 1 and 2 turn both models into slab arcs.
+
+A knot has up to four oriented types, which arise from it by reversal and by reflection. We have
+\[
+\tau(-t)=\varrho\,\tau(t),\qquad \varphi(-t)=-\varphi(t),
+\]
+where $\varrho$ is the rotation by $\pi$ about the second coordinate axis. So $\tau$ traversed backwards has the type of $\tau$, and $\varphi$ traversed backwards has the type of $-\varphi$, a mirror image of $\varphi$. Hence each of the oriented types of a trefoil is that of $\tau$ or of a reflection of $\tau$, and each of those of a figure-eight is that of $\varphi$ or of $-\varphi$. So for a suitable isometry $\sigma$, the identity or a reflection or $-1$, the arc $\sigma\circ g$ has the oriented type of the model. Apply Steps 1 to 3 to both, and join the deformations.
+\end{proof}
+
+\section{All knots with \texorpdfstring{$c_2\ne0$}{c2 not 0}}\label{sec:all}
+
+\begin{theorem}[Budney, Conant, Scannell and Sinha \cite{BCSS05}]\label{thm:BCSS}
+Let $g$ be a smooth properly embedded arc in $I^3$ with prescribed ends on two opposite faces and end tangents perpendicular to these faces, and suppose that $g$ is transverse to the collinearity condition for four points, that is, the evaluation map of $g$ on quadruples of parameters is transverse to the set of collinear quadruples in the space of quadruples of points. Then $c_2$ of the knot is the number of $3142$ lines of $g$, each counted with a sign.
+\end{theorem}
+
+This is their Proposition~6.2 together with Corollary~6.4. They label a collinear quadruple by the permutation $\sigma$ with $\sigma(i)=j$ if the $i$-th point along the line is the $j$-th along the arc, and count the quadruples labelled by the $4$-cycle $(1342)$. That is $\sigma(1)=3$, $\sigma(3)=4$, $\sigma(4)=2$, $\sigma(2)=1$: the points come in the order $3,1,4,2$. Their proof of Proposition~6.2 writes the order out: it is $2,4,1,3$, the same line read backwards.
+
+\begin{proposition}\label{prop:all}
+An injective $C^1$ arc with non-vanishing velocity and exposed ends, tied in a knot with $c_2\neq0$, has a $3142$ line.
+\end{proposition}
+
+\begin{lemma}\label{lem:open}
+Let $g$ be an injective $C^1$ arc with non-vanishing velocity and visible ends. If $g$ has no $3142$ line, then no arc sufficiently close to $g$ in $C^1$ has one.
+\end{lemma}
+\begin{proof}
+Choose $\delta$ for the constant deformation $f_s=g$ such that $\ip{g'(u)}{g'(t)}$ is bounded below by a positive constant for $\abs{u-t}\le\delta$. This persists for $C^1$-close arcs, and then, as at the end of the proof of Lemma~\ref{lem:boundary}, they have no $3142$ line with $t_4-t_1\le\delta$. On $K_\delta$ the map $F_g$ has no zero, by Lemma~\ref{lem:boundary} and the hypothesis. So $\abs{F_g}$ has a positive minimum, and $F_h$ has no zero for $h$ close to $g$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:all}]
+Suppose that $g$ has no $3142$ line. By Lemma~\ref{lem:open} there is $\eta>0$ such that no arc within $C^1$-distance $\eta$ of $g$ has one. All changes in this paragraph are made within this distance. So we may make the ends transverse to their planes of support as in Step~1 of the proof of Proposition~\ref{prop:class}, and then $g$ smooth, and straight near its two ends; strict exposure with transverse tangent survives a small $C^1$ change. Neither changes the knot. Apply the projective map $\psi_1$ of Step~2, which preserves straight segments, $3142$ lines and, up to a mirror image, the knot; $c_2$ does not see mirror images. By Step~2 the arc now lies in a slab $0\le u\le1$ (rescale $u$) and meets the faces only in its ends, transversally.
+
+\emph{The added pieces.} Let $p,q$ be the first and last point, and let $T_p,T_q$ be the end tangents, scaled so that $u$ grows at rate $1$ along them. Choose a vector $d$ along which $u$ also grows at rate $1$, different from $T_p$, $T_q$ and $q-p$. Let $\chi:[0,1]\to[0,1]$ be smooth, with $\chi'>0$ on $(0,1)$, $\chi(x)+\chi(1-x)=1$, and all derivatives zero at $0$ and $1$. For small $c>0$ continue the arc beyond $q$ by the curve that starts at $q$ and has velocity
+\[
+T_q+\chi\bigl(\tfrac xc\bigr)(d-T_q),\qquad 0\le x\le c .
+\]
+It lies in a plane; $u$ grows at rate $1$ along it; its direction turns monotonically, strictly for $0<x<c$, from that of $T_q$ to that of $d$, by less than $\pi$; and it ends at $q'=q+\frac c2(T_q+d)$, because $\int_0^1\chi=\frac12$. So it is strictly convex, and no line meets it in more than two points. In the same way continue the arc backwards from $p$ to $p'=p-\frac c2(T_p+d)$. As the arc is straight near $p$ and $q$ and all derivatives of $\chi$ vanish at $0$, the new arc $g^+$ is smooth. It runs from the level $u=-c$ to the level $u=1+c$, with end tangents parallel to $d$.
+
+\emph{No new lines.} The new arc $g^+$ has no $3142$ line. For suppose it has one, with points $1,2,3,4$. The function $u$ is affine along the line. Points with $u>1$ are exactly those on the last piece beyond $q$, and points with $u<0$ those on the first piece before $p$.
+
+Suppose that $4$ has $u>1$. It lies between $1$ and $2$, so $1$ or $2$ has $u>1$. If $2$ has, then $2,3,4$ are on the last piece, since $3$ and $4$ come later along the arc than $2$. If $1$ has, all four are. Either way three points of the last piece are on a line, which is impossible. So $4$ is not on the last piece beyond $q$, and nor are $1,2,3$, which come earlier. Suppose that $1$ has $u<0$. It lies between $3$ and $4$, so $3$ or $4$ has $u<0$, and then $1,2,3$ are on the first piece, which is impossible. So $1$ is not on the first piece before $p$, and nor are the later points. So the four points are on the original arc, contrary to assumption.
+
+\emph{Normal form.} The ends of $g^+$ are exposed. In \cite[\S4]{BCSS05} the prescribed ends are $(\frac12,\frac12,0)$ and $(\frac12+\varepsilon,\frac12,1)$, with a small $\varepsilon>0$, and the end tangents are perpendicular to the faces. Put $H=1+2c$ and $e=q'-p'-Hd$. This vector is parallel to the planes $u=\mathrm{const}$, and
+\[
+e=(q-p-d)+\tfrac c2\,(T_p+T_q-2d)
+\]
+is not zero if $c$ is small, since $d\ne q-p$. Let $f$ complete $e$ to a basis of the directions $u=\mathrm{const}$. There is exactly one affine map that takes $p'$ to $(\frac12,\frac12,0)$, $Hd$ to $(0,0,1)$, $e$ to $(\varepsilon,0,0)$ and $f$ to $(0,\varepsilon,0)$. It takes the slab to $0\le x_3\le1$, the end $q'=p'+Hd+e$ to $(\frac12+\varepsilon,\frac12,1)$, and both end tangents to vertical vectors; and for small $\varepsilon$ the image of the arc lies in $I^3$. Affine maps preserve lines and betweenness.
+
+Arcs that are transverse to the collinearity condition are dense among those with these ends and end tangents, by the multijet transversality theorem \cite[Theorem~II.4.13]{GG73}; compare \cite[Theorems~4.4 and~4.6]{BCSS05}, which treat the case of three points with the same end conditions. (Quadruples that contain an end form families of dimension at most three, and collinearity of four points has codimension four; so for these transverse means that there are none, and a small change away from the ends achieves it.) By Lemma~\ref{lem:open}, applied to $g^+$, a transverse arc close enough to $g^+$ has no $3142$ line, and it is tied in the same knot. By Theorem~\ref{thm:BCSS}, $c_2=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems A, A$'$ and B]
+Combine Proposition~\ref{prop:all} with Theorems~\ref{thm:four} and~\ref{thm:rope}. For Theorem~A$'$ use Theorem~\ref{thm:discs} first. The function $k(1-\frac k2)$ increases for $k\le1$, and its value at $k=0.19878$ is larger than $0.17902$. (The assumption $k\le\frac12$ loses nothing: a solid cone tube of taper $k$ is also one of every smaller taper.)
+\end{proof}
+
+\section{An explicit knotted cone, and numerical evidence}\label{sec:example}
+
+\subsection{Disjoint discs}
+We use the discs $\Delta_s$ and the half-balls $C_a$, $C_b$ of Definition~\ref{def:solid}.
+
+\begin{lemma}\label{lem:disc}
+Let $s<t$, and let the total curvature of $g$ on $[s,t]$ be at most $\pi-\psi$, where $0<\psi<\frac\pi2$ and $\sin\psi\ge k$. Then $\Delta_s$ and $\Delta_t$ are disjoint. This remains true if, for $s=a$, $\Delta_a$ is replaced by $\Delta_a\cup C_a$, and if, for $t=b$, $\Delta_b$ is replaced by $\Delta_b\cup C_b$.
+\end{lemma}
+\begin{proof}
+Put $K=k/2$, so that the radii are $Ks$ and $Kt$. For $w\in[s,t]$ let $B(w)$ be the total curvature on $[s,w]$, and $B=B(t)$. By \eqref{eq:curv}, $dw\ge Kw\,dB$. For a unit vector $n$ the disc $\Delta_w$ extends at most $Kw\sin\angle(n,T(w))$ from its centre in the direction $n$, and $\angle(T(w),T(w'))\le\abs{B(w)-B(w')}$.
+
+\emph{Case $B\le\frac\pi2$.} Take $n=T(t)$. If $B=0$ the arc is straight and the claim is clear. Otherwise
+\[
+\ip n{g(t)-g(s)}\ge\int_s^t\cos(B-B(w))\,dw\ge\int_0^BKw\cos(B-\beta)\,d\beta>Ks\sin B ,
+\]
+which is at least the extent of $\Delta_s$; the extent of $\Delta_t$ is $0$.
+
+\emph{Case $B>\frac\pi2$.} Let $m$ be a point with $B(m)=\frac\pi2$, let $n=T(m)$ and $B_2=B-\frac\pi2\le\frac\pi2-\psi$. The extents are at most $Ks$ and $Kt\sin B_2$. On $[s,m]$ write $\phi=\frac\pi2-B(w)$; since $w\le me^{-K\phi}$, integration by parts gives
+\begin{align*}
+\int_s^m\cos\phi\,dw-Ks&=m-\int_0^{\pi/2}w\sin\phi\,d\phi-Ks\\
+&\ge m-m\int_0^{\pi/2}e^{-K\phi}\sin\phi\,d\phi-Kme^{-K\pi/2}\\
+&=\frac{mK^2}{1+K^2}\bigl(1-Ke^{-K\pi/2}\bigr).
+\end{align*}
+On $[m,t]$ write $\phi=B(w)-\frac\pi2$. As $\cos B_2\ge\sin\psi\ge2K$, we have $\cos\phi-K\sin B_2\ge K>0$, and with $dw\ge Kme^{K\phi}d\phi$
+\begin{align*}
+\int_m^t\cos\phi\,dw-Kt\sin B_2&=\int_m^t(\cos\phi-K\sin B_2)\,dw-Km\sin B_2\\
+&\ge\frac{mK^2}{1+K^2}\bigl(e^{KB_2}(\cos B_2-K\sin B_2)-1\bigr)\\
+&\ge-\frac{mK^2}{1+K^2}(1-K).
+\end{align*}
+The sum of the two is positive. So $\ip n{g(t)-g(s)}$ is larger than the sum of the extents.
+
+\emph{Half-balls.} In both cases $n$ makes an angle of at most $\frac\pi2$ with $T(s)$ and with $T(t)$. If $\angle(n,T(a))\le\frac\pi2$, the largest value of $\ip ny$ for $\abs y\le Ka$, $\ip y{T(a)}\le0$ is $Ka\sin\angle(n,T(a))$, so $C_a$ extends no further from $g(a)$ in the direction $n$ than $\Delta_a$. In the same way $C_b$ extends no further in the direction $-n$ than $\Delta_b$. So the estimates are the same.
+\end{proof}
+
+\subsection{Theorem D}
+The curve (Figure~\ref{fig:cone}) is a polygon with $320$ vertices with integer coordinates in which each inner corner is replaced by a circular arc tangent to both edges at a distance of half the shorter edge. It is $C^1$ with piecewise constant curvature. Its arc length starts at $a=10^7$; the polygon has length $990{,}030{,}063$, and the smooth curve has length at least $989{,}146{,}642$, whence $R\ge99.91$. Every corner turns by less than $10.2^\circ$. The program \texttt{certificate/certify.py} of the repository \cite{Repo} takes the vertices, $a$ and $k=321/2000$ from \texttt{certificate/cone\_48.json} and decides everything below with integers and rational numbers, with square roots replaced by rational bounds on the safe side. Floating-point numbers are used only to propose directions in which two pieces might be separated; a proposed direction counts for nothing until the separation has been verified exactly.
+
+\begin{figure}[t]
+\centering\includegraphics[width=4.54in]{figures/certified_cone.png}
+\caption{The cone of Theorem~D. Left: the tube, drawn as the union of the balls of diameter $0.1605\,s$. Right: its centreline inside the tube, seen from another direction. Dots mark the two ends, and the two rays that leave them are the beginning of the closing path. In this view the curve and the rays cross exactly three times (circles), alternately over and under: the knot is a trefoil.}
+\label{fig:cone}
+\end{figure}
+
+\begin{enumerate}
+\item \emph{Curvature.} The radius of every circular arc is at least $\frac{kt}2$, where $t$ is an upper bound for the arc length at its far end. This gives \eqref{eq:curv}.
+\item \emph{Distances.} A point of a circular arc is assigned to the point of the polygon on the same ray from the centre of the arc, and every other point of the curve to itself. So the first half of the arc at a corner belongs to the edge before the corner and the second half to the edge after it, and every pair of points of the curve belongs either to one edge or to exactly one pair of different edges. At a corner where the polygon turns by $\theta$ and the arc is tangent at distance $r$ from the vertex, the assigned point is at distance at most $r\tan\frac\theta4\le\frac r2\tan\frac\theta2$; for an edge let $\delta$ be the larger of the two values $\frac r2\tan\frac\theta2$ at its ends. The arc length at a point of the curve is at most that of the polygon at the assigned point, and the latter is what is used for $s$ and $t$ in the test (far). Between two points assigned to one edge the tangent turns by less than $11^\circ$. For each pair of different edges, with parameters $s<t$, one of three things is verified.
+\begin{itemize}
+\item[(far)] There is a vector $n$ such that $\ip n{x-y}>\abs n\bigl(\frac k2(s+t)+\delta+\delta'\bigr)$ for all points $x,y$ of the two edges; it suffices to check the four pairs of end points. Then the points of the curve are at distance more than $\frac k2(s+t)$.
+\item[(near)] The total curvature between any two of their points is at most $\frac\pi2$.
+\item[(middle)] After subdivision, each pair of sub-pieces is far or near, or has $t<Es$ and total curvature at most $\pi-\psi$, with a $\psi$ as in Lemma~\ref{lem:disc}.
+\end{itemize}
+In the near case, and for two points of one edge, if $t\ge Es$, the chord is at least $(t-s)\cos\frac\pi4$, and
+\[
+\frac{t-s}{t+s}\ge\frac{E-1}{E+1}=\tanh\frac{\pi k}4>0.125>\frac k{\sqrt2},
+\]
+so \eqref{eq:apart} holds in every case. There are $46{,}916$ far, $3{,}674$ near and $131$ middle pairs, and no others. In the far case the closed balls of diameter $ks$ and $kt$ are disjoint, and so are the discs $\Delta_s,\Delta_t$ and the half-balls inside them. In all other cases, two points of one edge included, Lemma~\ref{lem:disc} applies. So the discs and the two half-balls are pairwise disjoint, and the curve is a solid cone tube.
+\item \emph{Ends.} For each end an explicit integer vector $n$ is given, and $\ip n\cdot$ has its strict maximum over the vertices there. The curve lies in the convex hull of the vertices, so its ends are exposed.
+\item \emph{Knot type of the polygon.} The polygon is closed far away along the two rays with these directions, and is then simplified by removing vertices: a vertex $x_i$ is removed only if the closed triangle $x_{i-1}x_ix_{i+1}$ is verified, by the signs of integer determinants, to meet no other edge of the closed polygon, the closing edges included. A hexagon remains. It has a diagram with three crossings and determinant $3$. A knot with a three-crossing diagram is trivial or a trefoil, and the determinant of the trivial knot is $1$; so it is a trefoil.
+\item \emph{Knot type of the curve.} For $0<\lambda\le1$ replace each corner by the circular arc that is tangent to the edges at $\lambda$ times the distance used above; for $\lambda=1$ this is the curve, and for $\lambda\to0$ it tends to the polygon. All these curves are injective. Indeed, their points stay within the same $\delta$ of the points of the polygon they are assigned to, so the points of a far pair of pieces are separated by $n$. For all other pairs the total curvature between the two points is less than $\pi$, by the same bounds, which only add up the angles at the corners, and as in the proof of Lemma~\ref{lem:return} the points are distinct. All the curves lie in the convex hull of the vertices and have the same ends, so the closing rays never meet them. So the knot type is the same for all of them and for the polygon.
+\end{enumerate}
+A second curve (\texttt{certificate/cone\_61.json}), found from a different start, passes the same tests at the same $k$. It is also a trefoil but not a copy of the first: after the best rotation and translation the two curves still differ by a root mean square distance of $0.63$ times the root mean square radius of the first. We have not certified any example above $k=0.1605$.
+
+\subsection{Searches}
+Table~\ref{tab:num} compares the bounds with the largest $k$ reached by a numerical search. These values are not certified; they are meant to show how close the bounds are, and are not used elsewhere. The search (\texttt{search/cone\_search.c} in \cite{Repo}, where the results for all $196$ starts are listed) works with polygons of $120$ or $150$ vertices, starting from torus knots, and for $R=100$ also from figure-eights and other simple knots, deformed and cut open at random. It minimises, by a quasi-Newton method, a sum of squares that penalises wrong edge lengths, too much curvature, too small distances between far vertices, and ends that are not exposed. In turn it raises $k$ by at most $0.002$ and applies random smooth displacements. A new shape is accepted if every constraint holds at the vertices up to a relative error of $0.002$ and the determinant of the knot, computed from two random projections, is unchanged and not $1$. It stops after $120$ attempts. In all the shapes in the table the determinant is $3$.
+
+\begin{table}[t]
+\caption{Bounds for the taper $k$ of a tube tied in a knot with $c_2\ne0$, and the largest $k$ found by the search, for a knot of determinant $3$.}\label{tab:num}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+end-width ratio $R$ & $1.2$ & $2$ & $3$ & $5$ & $9$ & $20$ & $100$\\
+\midrule
+bound \eqref{eq:main} & $.0190$ & $.0668$ & $.0974$ & $.1262$ & $.1481$ & $.1646$ & $.1761$\\
+bound \eqref{eq:middle} & $.0174$ & $.0637$ & $.0952$ & $.1262$ & $.1506$ & $.1695$ & $.1829$\\
+largest $k$ found & $.0165$ & $.0598$ & $.0886$ & $.1163$ & $.1374$ & $.1535$ & $.1633$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the two certified curves we also computed all $3142$ lines numerically, by intersecting the lines through pairs of edges. Each curve has exactly one. On it the two sides of \eqref{eq:A} differ by $1.2$ and $0.8$ per cent, and those of \eqref{eq:B} by $2.7$ per cent for both. So the mechanism of the proof is close to what limits a real tube. What the proof gives away is mostly the thin end of the tube, before $t_1$: in Theorem~A the ratio $t_1/t_4$ may be $0$ in the limit, while on these two curves it is $0.036$ and $0.037$, since the thin end has to get out from between points $3$ and $4$. A proof that $t_1/t_4\ge0.036$ would lower the bound for $k$ to $0.1686$ and the angle to $9.67^\circ$.
+
+\subsection{Questions}
+\begin{conjecture}\label{conj}
+Every injective $C^1$ arc with exposed ends that is tied in a non-trivial knot has a $3142$ line.
+\end{conjecture}
+This would extend Theorems~A and~B to all knots. For knots with $c_2=0$ the signed count vanishes, but the lines seem to remain. We looked for counterexamples by random deformations of polygonal arcs that try to reduce the number of $3142$ lines, with more than $270{,}000$ accepted moves in each run. For the knot $8_2$ (two runs, polygons with $18$ and $19$ vertices) the number never fell below six, and for the connected sum of a trefoil and a figure-eight (two runs, $16$ and $14$ vertices) never below two. In the same test the trefoil and the figure-eight themselves came down to one line.
+
+If an arc tied in $8_2$, say, does have a $3142$ line, the bounds for it are the same as in Theorems~A and~B, since \S\ref{sec:bound} does not use the knot.
+
+What is the supremum $k^*$ of the tapers of cone tubes tied in a trefoil? We know $0.1605\le k^*\le0.17902$. In the searches the largest $k$ grows with $R$ in the whole range, so we expect that the supremum is approached only as $R\to\infty$, but we have no proof.
+
+\section{Formal verification}\label{sec:lean}
+
+The following have been checked by the kernel of the Lean~4 proof assistant, version 4.33.1, with the library Mathlib at commit \texttt{0df444a3}. The files are in the folder \texttt{lean} of the repository \cite{Repo}, with instructions for building them; the theorems of the formal text are in the namespace \texttt{KnottedCone}. In the formal text \texttt{ConeTube}, \texttt{Rope}, \texttt{SolidConeTube} and \texttt{Deformation} are, word for word, the conditions of Definitions~\ref{def:cone}, \ref{def:rope}, \ref{def:solid} and~\ref{def:deform}; \texttt{ExposedArc} is an injective arc whose ends are \emph{visible} in the sense of Definition~\ref{def:ends}; and \texttt{TrefoilArc} and \texttt{FigureEightArc} are the hypotheses of Theorem~\ref{thm:models}, with $\sigma$ linear, which is no restriction because translations are admissible deformations.
+{\raggedright
+\begin{itemize}
+\item Theorem~\ref{thm:four} and the bound $k<0.17903$: \texttt{ConeTube.four\_point\_ineq}, \texttt{ConeTube.k\_lt}. Theorem~\ref{thm:rope}: \texttt{Rope.length\_ge}. These hold in every real inner product space: the estimates of \S\S\ref{sec:turn}--\ref{sec:bound} use only angles and distances, and dimension three is needed only for the existence of the line.
+\item Theorem~\ref{thm:discs}: \texttt{SolidConeTube.coneTube}. It gives $k<0.19879$ for a solid cone tube with a $3142$ line: \texttt{SolidConeTube.k\_lt}.
+\item Theorem~\ref{thm:persist}: \texttt{Deformation.line\_persists} and \texttt{DeformsFrom.fourPointLine}. Proposition~\ref{prop:unique}: \texttt{trefoil\_uniqueLine} and \texttt{fig8\_uniqueLine}. Theorem~\ref{thm:models}: \texttt{TrefoilArc.fourPointLine} and \texttt{FigureEightArc.fourPointLine}.
+\item Theorem~C, in the form $k<0.17903$ and length $\ge3\pi+1$: \texttt{trefoil\_cone\_k\_lt}, \texttt{trefoil\_rope\_length}, \texttt{figureEight\_cone\_k\_lt} and \texttt{figureEight\_rope\_length}; for solid cones, in the form $k<0.19879$: \texttt{trefoil\_solid\_cone\_k\_lt} and \texttt{figureEight\_solid\_cone\_k\_lt}. Inequality \eqref{eq:main} for these arcs is \texttt{ConeTube.four\_point\_ineq} applied to the line given by \texttt{TrefoilArc.fourPointLine} or \texttt{FigureEightArc.fourPointLine}.
+\item A straight arc is not a trefoil arc or a figure-eight arc: \texttt{straight\_not\_trefoil}, \texttt{straight\_not\_figureEight}. The model arcs are: \texttt{trefoil\_is\_trefoilArc}, \texttt{figureEight\_is\_figureEightArc}. A straight cone satisfies Definition~\ref{def:solid}: \texttt{straight\_solidConeTube}.
+\end{itemize}
+}
+For each of these theorems the command \texttt{\#print axioms} reports \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, the three standard axioms of Lean, and no others. The Brouwer fixed-point theorem is not in the version of Mathlib used; a copy of the proof from the library \cite{Harfe}, through a cubical Sperner lemma, is included in the repository with its licence.
+
+Not formalised are Proposition~\ref{prop:middle}, Theorem~\ref{thm:width}, Proposition~\ref{prop:class}, everything in \S\ref{sec:all}, and Theorem~D. So Lean guarantees the bound for every tube that can be deformed to one of the two models with its ends visible; that this is the same as being tied in that knot with exposed ends is Proposition~\ref{prop:class}, which is proved here in the usual way. For an earlier formal development of knot theory, based on diagrams and the bracket polynomial, see \cite{Pra15}.
+
+\subsection*{Data and code}
+The exact certificates and the program that checks them, the search programs with their results, the Lean files and the source of the figures are in the repository \cite{Repo}, which is archived under the DOI given there.
+
+\appendix
+\section{Use of AI tools}
+AI tools were used in finding and writing the proofs, in writing the Lean formalisation and the programs of the repository, in the numerical searches, in the literature search and in writing and editing the text. The author takes full responsibility for the paper.
+
+{\sloppy
+\begin{thebibliography}{99}
+
+\bibitem{BCSS05} R.~Budney, J.~Conant, K.~P.~Scannell and D.~Sinha, \emph{New perspectives on self-linking}, Adv.\ Math.\ \textbf{191} (2005), 78--113; arXiv:math/0303034.
+
+\bibitem{CKS02} J.~Cantarella, R.~B.~Kusner and J.~M.~Sullivan, \emph{On the minimum ropelength of knots and links}, Invent.\ Math.\ \textbf{150} (2002), 257--286; arXiv:math/0103224.
+
+\bibitem{Cer68} J.~Cerf, \emph{Sur les diff\'eomorphismes de la sph\`ere de dimension trois $(\Gamma_4=0)$}, Lecture Notes in Math.\ 53, Springer, 1968.
+
+\bibitem{Den04} E.~Denne, \emph{Alternating quadrisecants of knots}, PhD thesis, University of Illinois at Urbana--Champaign, 2004; arXiv:math/0510561.
+
+\bibitem{DDS06} E.~Denne, Y.~Diao and J.~M.~Sullivan, \emph{Quadrisecants give new lower bounds for the ropelength of a knot}, Geom.\ Topol.\ \textbf{10} (2006), 1--26; arXiv:math/0408026.
+
+\bibitem{Dia03} Y.~Diao, \emph{The lower bounds of the lengths of thick knots}, J.\ Knot Theory Ramifications \textbf{12} (2003), 1--16.
+
+\bibitem{Dur09} O.~C.~Durumeric, \emph{Nonuniform thickness and weighted distance}, Topology Appl.\ \textbf{156} (2009), 1578--1608; arXiv:0705.2407.
+
+\bibitem{GG73} M.~Golubitsky and V.~Guillemin, \emph{Stable mappings and their singularities}, Graduate Texts in Math.\ 14, Springer, 1973.
+
+\bibitem{Harfe} \texttt{harfe} (GitHub user name; the author gives no other), \emph{fixed-point-theorems-lean4}, \url{https://github.com/harfe/fixed-point-theorems-lean4}, commit \texttt{93a3eed}, 2026.
+
+\bibitem{Hat83} A.~E.~Hatcher, \emph{A proof of the Smale conjecture, $\mathrm{Diff}(S^3)\simeq\mathrm{O}(4)$}, Ann.\ of Math.\ (2) \textbf{117} (1983), 553--607.
+
+\bibitem{Hue09} K.~J.~Huerter, \emph{Non uniform thickness and weighted global radius of curvature of smooth curves}, PhD thesis, University of Iowa, 2009.
+
+\bibitem{KnotInfo} C.~Livingston and A.~H.~Moore, \emph{KnotInfo: Table of Knot Invariants}, \url{https://knotinfo.math.indiana.edu}, accessed December 2026.
+
+\bibitem{Kup94} G.~Kuperberg, \emph{Quadrisecants of knots and links}, J.\ Knot Theory Ramifications \textbf{3} (1994), 41--50.
+
+\bibitem{Pan33} E.~Pannwitz, \emph{Eine elementargeometrische Eigenschaft von Verschlingungen und Knoten}, Math.\ Ann.\ \textbf{108} (1933), 629--672.
+
+\bibitem{PPS01} P.~Piera\'nski, S.~Przyby\l{} and A.~Stasiak, \emph{Tight open knots}, Eur.\ Phys.\ J.~E \textbf{6} (2001), 123--128; arXiv:physics/0103016.
+
+\bibitem{Pra15} T.~V.~H.~Prathamesh, \emph{Formalising knot theory in Isabelle/HOL}, in: Interactive Theorem Proving (ITP 2015), Lecture Notes in Comput.\ Sci.\ 9236, Springer, 2015.
+
+\bibitem{Repo} D.~Carlson, \emph{knotted-cones: certificates, programs and Lean files for ``How steep can a knotted cone be?''}, version 1.0.0, 2026, \url{https://github.com/drew2apps/knotted-cones}, doi:\,10.5281/zenodo.25583270.
+
+\bibitem{Sha92} A.~R.~Shastri, \emph{Polynomial representations of knots}, T\^ohoku Math.\ J.\ (2) \textbf{44} (1992), 11--17.
+
+\end{thebibliography}
+}
+
+\end{document}

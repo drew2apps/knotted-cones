@@ -1,0 +1,53 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  certificates:
+    name: Certificates, search programs and figures
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Check both certified curves (Theorem D)
+        run: |
+          python3 certificate/certify.py certificate/cone_48.json
+          python3 certificate/certify.py certificate/cone_61.json
+      - name: Test the checker, including curves that must be refused
+        run: python3 certificate/test_certify.py
+      - name: Install the packages for the search and the figures
+        run: pip install -r requirements.txt
+      - name: Build the search programs and run a short trial of each
+        run: |
+          make -C search CC=gcc
+          python3 search/run_search.py --quick
+          search/reduce_lines figure-eight 20000 1
+      - name: The 3142 lines of the certified curves
+        run: |
+          python3 search/certified_lines.py | tee lines.txt
+          diff lines.txt search/results/certified_lines.txt
+      - name: Draw the figures
+        run: python3 paper/figures/make_figures.py
+
+  lean:
+    name: Lean proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Build all proofs and check their axioms
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: lean
+      - name: False and unproved variants must be rejected
+        run: sh lean/check_rejected.sh

@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use these results or programs, please cite the paper and this repository."
+title: "knotted-cones: certificates, programs and Lean files for \"How steep can a knotted cone be?\""
+type: software
+version: 1.0.0
+date-released: 2026-12-23
+doi: 10.5281/zenodo.25583270
+authors:
+  - family-names: Carlson
+    given-names: Drew
+    orcid: "https://orcid.org/0009-0002-2198-2181"
+repository-code: "https://github.com/drew2apps/knotted-cones"
+license: Apache-2.0
+abstract: >-
+  Bounds for the opening angle of a cone that is tied in a knot with both ends exposed: an exact certificate for a
+  trefoil at 9.2 degrees, Lean 4 proofs of the upper bounds for the trefoil and the figure-eight, and the numerical
+  searches of the paper.
+keywords:
+  - knots
+  - ropelength
+  - tapered tubes
+  - quadrisecants
+  - Lean 4
+  - exact arithmetic
+preferred-citation:
+  type: article
+  title: "How steep can a knotted cone be?"
+  year: 2026
+  doi: 10.5281/zenodo.25583270
+  authors:
+    - family-names: Carlson
+      given-names: Drew
+      orcid: "https://orcid.org/0009-0002-2198-2181"

@@ -1,0 +1,8 @@
+cone_48: 1 line(s) of type 3142
+  arc lengths / that of the thin end: 2.505 24.276 53.556 70.477;  t1/t4 = 0.0355
+  (4) t4 + t1 >= E (t3 + t1): left/right = 1.0117
+  (5) t3 + t4 >= E^2 (t1 + t4): left/right = 1.0265
+cone_61: 1 line(s) of type 3142
+  arc lengths / that of the thin end: 3.113 29.273 64.615 84.770;  t1/t4 = 0.0367
+  (4) t4 + t1 >= E (t3 + t1): left/right = 1.0084
+  (5) t3 + t4 >= E^2 (t1 + t4): left/right = 1.0266

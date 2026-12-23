@@ -1,0 +1,18 @@
+$ reduce_lines trefoil 400000 1
+trefoil: 7 vertices, c2 = 1, 1 lines at the start
+after 275920 accepted moves: fewest lines 1, c2 = 1, signed count different from c2 in 0 cases
+$ reduce_lines figure-eight 400000 1
+figure-eight: 11 vertices, c2 = -1, 3 lines at the start
+after 297563 accepted moves: fewest lines 1, c2 = -1, signed count different from c2 in 0 cases
+$ reduce_lines 8_2 400000 1
+8_2: 18 vertices, c2 = 0, 14 lines at the start
+after 276573 accepted moves: fewest lines 6, c2 = 0, signed count different from c2 in 0 cases
+$ reduce_lines 8_2 400000 2
+8_2: 19 vertices, c2 = 0, 8 lines at the start
+after 279159 accepted moves: fewest lines 6, c2 = 0, signed count different from c2 in 0 cases
+$ reduce_lines trefoil+figure-eight 400000 1
+trefoil+figure-eight: 16 vertices, c2 = 0, 10 lines at the start
+after 296621 accepted moves: fewest lines 2, c2 = 0, signed count different from c2 in 0 cases
+$ reduce_lines trefoil+figure-eight 400000 2
+trefoil+figure-eight: 14 vertices, c2 = 0, 2 lines at the start
+after 288450 accepted moves: fewest lines 2, c2 = 0, signed count different from c2 in 0 cases

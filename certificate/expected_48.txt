@@ -1,0 +1,13 @@
+edges: 319
+taper k: 321/2000 = 0.1605
+opening angle, balls (degrees): 9.205871766525474
+opening angle, discs (degrees): 9.176307662751288
+end-width ratio, at least: 99.914664215
+polygon length: 990030063
+curve length, at least: 989146642
+largest corner angle (degrees): 10.112327676759376
+smallest curvature radius / radius needed: 1.0021272235004108
+knot: trefoil (3 crossings, determinant 3, 6 edges after simplification)
+pairs of edges: 46916 far, 3674 near, 131 middle
+smallest relative gap of a far pair: 0.0016646314138441154
+CERTIFIED: True
